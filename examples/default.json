@@ -1,0 +1,9 @@
+{
+  "date": "2026-03-02",
+  "time": "09:00",
+  "zones": ["America/New_York", "Europe/London", "Asia/Shanghai"],
+  "weeks": 5,
+  "duration": 45,
+  "fold": "earlier",
+  "title": "Weekly design review"
+}

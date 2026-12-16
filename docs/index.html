@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m8xI90GmiMC2gVkUTHH+JBHBkWC3H6d03lvX3xuYE/k=' 'sha256-cm67F9ByEQC1vocSeGDNt+I00ks6sA4clMKhXDX+23I=' 'sha256-WS6S/hUYv1OWbTk3uVysD7g07vK+FzvCyVGPAZNz3EM=' 'sha256-sHYNI51Ihq5DysKhNZh9Q2CcgQKjzaMFWL91ienNjeM=' 'sha256-U5tJti6D+8OnlKviINkAiHMitq9mKTdukhm+hF/+oIk=' 'sha256-qfcmiBYDsGIV2hILIXEaR5A+8YqmUetqCKPyPbWobqE=' 'sha256-KCA7X59hNOM3GYwoZE42eF5bHxoO51gLzVhKnxQv3mY='; style-src 'sha256-DocHU8fMOaw3ELTfAbyI+FjK0sRr9KHR37wgsf9BWAw='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6e36a">
+<title>Meeting Drift · Weekly meetings across time zones</title>
+<meta name="description" content="Plan a weekly meeting across up to eight time zones. See clock changes, compare working hours and save a calendar or a picture. Works offline.">
+<meta property="og:title" content="Meeting Drift · When does the meeting move?">
+<meta property="og:description" content="New York stays at 09:00. London goes from 14:00 to 13:00 and back again. Try five weeks in your own cities.">
+<meta property="og:image" content="https://technology1521.github.io/meeting-drift/preview.png">
+<meta property="og:image:alt" content="Three local times in March 2027 for a recurring 09:00 New York meeting.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://technology1521.github.io/meeting-drift/">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE3MjAzMiIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjEyIiBmaWxsPSIjRjZFMzZBIi8+CiAgPHBhdGggZD0iTTEwIDE2SDE2VjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjAzMiIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjYiIGZpbGw9IiMxNzIwMzIiLz4KICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSI0LjQiIGZpbGw9IiNGQzY5M0QiLz4KPC9zdmc+">
+<style>
+:root {
+  --ink:#172032; --paper:#f9f8f2; --white:#fffefa; --yellow:#f6e36a;
+  --blue:#d3e6ff; --orange:#fc693d; --muted:#515967;
+  --line:#bbbebc; --stroke:2px solid var(--ink);
+  font:16px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,ul {margin:0}
+body {background:radial-gradient(#17203214 .7px,transparent .9px) 0 0 / 12px 12px}
+::selection {color:white; background:#284c85}
+button,input,select,textarea {color:inherit; font:inherit; background:var(--white); min-width:0}
+button,summary,select {cursor:pointer}
+input,select,textarea {padding:7px 9px; min-height:41px; width:100%; border:1.5px solid var(--ink); border-radius:6px}
+input:user-invalid {border-color:#ad2602}
+button,nav a {
+  display:inline-flex; gap:.45em; align-items:center; justify-content:center;
+  border:1.5px solid var(--ink); border-radius:7px; padding:9px 15px;
+  font-size:.93rem; font-weight:680; line-height:1.3; text-align:center;
+  min-height:41px; text-decoration:none;
+}
+button:disabled {cursor:default; opacity:.49}
+button svg {width:1.22em; height:1.22em; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.9}
+button:not(:disabled):active {transform:translateY(1px)}
+a {color:inherit; text-underline-offset:3px}
+:focus-visible {outline:3px solid #1265cf; outline-offset:2px}
+.simple {border-color:transparent; text-decoration:underline; text-underline-offset:4px; padding:4px; min-height:34px; background:none; font-size:.86rem}
+.dark {background:var(--ink); color:white}
+.yellow {background:var(--yellow)}
+.shell {width:min(1284px,94%); margin:auto}
+.mast {background:var(--yellow); border-bottom:var(--stroke)}
+.bar,.brand,nav,.headline,.settingsHead,.cityHead,.rail,.under,.addLine,.pickerTop,.findInputs,.legend {display:flex; align-items:center; justify-content:space-between; gap:10px}
+.bar {min-height:74px}
+#jump,#back {display:none}
+.brand {font-size:clamp(1.35rem,2.5vw,1.95rem); letter-spacing:-.055em; font-weight:900; line-height:1}
+nav {gap:8px}
+nav a,#lang {border:0; background:none; padding-inline:12px}
+.headline {padding:30px 0 26px; align-items:end}
+h1 {font-size:clamp(2rem,3.45vw,3.65rem); line-height:1.1; font-weight:840; letter-spacing:-.052em}
+:lang(zh) h1 {letter-spacing:-.018em}
+.headline p {margin-top:9px; color:#3f4a58}
+label {display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:5px}
+label>span {font-size:.84rem; font-weight:650}
+.examples {min-width:215px}
+.examples select {font-size:.95rem; font-weight:620}
+.layout {display:grid; align-items:start; grid-template-columns:clamp(315px,26vw,355px) minmax(0,1fr); gap:clamp(20px,2vw,34px)}
+.sheet {border:var(--stroke); border-radius:12px; background:var(--white); box-shadow:3px 4px 0 var(--ink)}
+h2,h3 {font-weight:780; line-height:1.27; letter-spacing:-.025em}
+h2 {font-size:1.33rem}
+h3 {font-size:1rem}
+.settings {padding:15px 19px 16px}
+.inputs {display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:13px 12px; margin:14px 0 19px}
+.inputs .full {grid-column:1/-1}
+.inputs input {padding-inline:6px; font-size:.94rem}
+.cities {border-top:1px dashed var(--ink); padding-top:14px}
+.cityHead {margin-bottom:8px}
+#zoneCount {font:650 .8rem ui-monospace,Consolas,monospace; color:var(--muted)}
+ul {padding:0; list-style:none}
+#guests li {display:flex; gap:6px; align-items:center; margin:6px 0; background:#eef3f8; border-radius:6px; padding:3px 5px 3px 11px}
+#guests button {background:none; border:0; padding:2px 6px; min-height:34px}
+#guests .cityName {display:grid; margin-right:auto; text-align:left; padding:3px 0; gap:0; justify-content:start; overflow-wrap:anywhere}
+.cityName small {font-size:.74rem; color:var(--muted); font-weight:450}
+#guests .remove {font-size:1.3rem}
+.addLine {margin-top:12px; flex-wrap:wrap}
+#add {border-style:dashed; padding-inline:11px}
+#zoneNote,.notice {font-size:.92rem; margin-top:12px}
+.notice {padding:12px 16px; background:#ffe3ce; border:1px solid #9a3807; border-radius:7px}
+#badLink {margin:0 0 16px}
+.board {overflow:hidden}
+.rail {background:var(--ink); padding:16px 21px; color:white; flex-wrap:wrap}
+.rail h2 {font-size:1.22rem; letter-spacing:-.01em; overflow-wrap:anywhere}
+.legend {font-size:.83rem; gap:7px}
+.legend i {background:var(--orange); display:block; width:17px; height:12px; transform:rotate(-6deg)}
+.scroll {overflow:auto; overscroll-behavior-inline:contain; scrollbar-color:#8490a0 #f0efe9}
+.scroll:focus-visible {outline-offset:-3px}
+table {border-spacing:0; text-align:center; width:100%}
+th,td {border-right:1px dashed #8391a3; border-bottom:1px solid #a7afbb; padding:9px 12px; min-width:122px}
+tr>:last-child {border-right:0}
+tr>:first-child {position:sticky; left:0; isolation:isolate; z-index:1; padding-inline:16px; background:var(--white); text-align:left; min-width:110px; width:15%}
+thead tr>:first-child {background:var(--yellow)}
+thead th {font-size:1.04rem; font-weight:780; background:#e9e9e4; padding-block:12px; border-bottom:var(--stroke)}
+thead th.host {background:var(--blue)}
+thead small {display:block; font-size:.73rem; margin-top:2px; font-weight:600}
+.city {display:flex; align-items:center; justify-content:center; gap:9px; line-height:1.14; margin:auto; overflow-wrap:anywhere; max-width:220px}
+.clock {width:34px; height:34px; flex:none}
+tbody th {font-size:1.03rem; white-space:nowrap; font-weight:700}
+tbody th small {display:block; font-size:.76rem; font-weight:500; color:var(--muted)}
+tbody tr:nth-child(even)>* {background:#eef4fd}
+tbody .host {font-weight:800}
+td strong {font-size:clamp(1.22rem,1.9vw,1.67rem); font-weight:750; letter-spacing:-.035em; line-height:1.1; display:inline-block; padding:1px 5px; position:relative; isolation:isolate}
+td.change strong:before {content:""; position:absolute; inset:0 -2px; background:var(--orange); transform:rotate(-3deg); z-index:-1}
+td small {font-size:.8rem; color:#424b58; display:block; line-height:1.35; margin-top:2px; white-space:nowrap}
+td sup {font-size:.66em; margin-left:4px; font-weight:750}
+td .step {font-size:.76rem; font-weight:800; margin-left:8px; white-space:nowrap; display:inline-block; vertical-align:2px}
+td .offset {font: .78rem/1.5 ui-monospace,Consolas,monospace; display:block}
+tr .miss {font-size:.95rem; font-weight:690; background:#ffe0c6!important}
+.under {padding:12px 18px; background:var(--white); font-size:.91rem}
+.under button {flex:none}
+.actions {display:flex; align-items:center; gap:9px; margin:21px 0 11px; flex-wrap:wrap}
+.actions button {box-shadow:1.5px 2px 0 var(--ink); min-height:43px}
+details {font-size:.88rem; margin:8px 0 0; color:#414b5c}
+summary {width:fit-content; padding:5px 0; font-weight:620}
+details label {margin:8px 0; max-width:400px}
+#finder {margin:30px 0; background:var(--blue); border:var(--stroke); border-radius:12px; padding:22px 24px; display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center}
+.searchInfo h2 {font-size:1.5rem}
+.searchInfo p {margin-top:4px; font-size:.94rem}
+.findInputs {align-items:end}
+.findInputs select {min-width:94px}
+#matches {grid-column:1/-1; border-top:1px dashed var(--ink); padding-top:16px}
+#verdict {font-weight:650}
+#slots {display:flex; flex-wrap:wrap; gap:14px; margin-block:12px}
+#slots button {display:grid; text-align:left; flex:1 1 205px; justify-content:start; line-height:1.4}
+#slots strong {font-size:1.19rem}
+#slots button:disabled {opacity:1; background:var(--paper); border-style:dashed}
+#basis {font-size:.88rem}
+footer {font-size:.85rem; padding:0 0 32px; color:var(--muted)}
+footer a {display:inline-block; margin-top:10px; font-weight:670}
+dialog {max-width:min(460px,calc(100% - 30px)); width:100%; max-height:90dvh; border:var(--stroke); border-radius:12px; color:var(--ink); background:var(--paper); padding:18px}
+dialog::backdrop {background:#17203270}
+.pickerTop {margin-bottom:15px}
+#choices {display:grid; grid-template-columns:minmax(0,1fr); max-height:50dvh; overflow:auto; gap:3px; margin-top:14px}
+#choices button {border:none; justify-content:space-between; text-align:left; overflow-wrap:anywhere}
+#choices small {font-weight:450; color:#485770; text-align:right}
+#choices button:focus-visible {outline-offset:-3px}
+#snack {position:fixed; max-width:90%; bottom:25px; left:50%; transform:translateX(-50%); border-radius:8px; padding:11px 19px; background:var(--ink); color:white; z-index:5; text-align:center}
+@media (hover:hover) {
+  button:not(.dark,:disabled):hover,nav a:hover,#lang:hover,#guests button:hover,#choices button:hover {background:#fff1a5}
+  .dark:hover {background:#344562}
+  #choices button:disabled:hover {background:var(--white)}
+  summary:hover {text-decoration:underline}
+}
+@media (max-width:1110px) {
+  .shell {width:95%}
+  .layout {gap:18px; grid-template-columns:304px minmax(0,1fr)}
+  .settings {padding-inline:13px}
+  th,td {min-width:105px; padding-inline:6px}
+  tr>:first-child {min-width:95px; padding-inline:11px}
+  .city {gap:5px}
+  .clock {width:27px; height:27px}
+  .actions button {padding-inline:11px}
+}
+@media (max-width:930px) {
+  .shell {width:min(94%,765px)}
+  .layout {grid-template-columns:minmax(0,1fr); gap:18px}
+  #jump,#back {display:inline-flex}
+  .results {grid-row:2}
+  .settings {grid-row:3}
+  #jump {grid-row:1; justify-self:start; margin:-15px 0 -11px; padding:0}
+  #back {margin-left:auto}
+  .settings {padding:12px 16px 16px}
+  .settingsHead {gap:15px}
+  .inputs {grid-template-columns:repeat(2,minmax(0,1.45fr)) repeat(2,minmax(0,1fr)); margin:7px 0 12px}
+  .inputs .full {grid-column:span 2}
+  .cities {display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding-top:10px}
+  .cityHead {width:100%; margin-bottom:0}
+  #guests {display:contents}
+  #guests li {margin:0; padding:2px 5px; gap:0; flex-wrap:wrap; max-width:100%}
+  .cityName small {display:none}
+  #guests .cityName {padding-left:4px}
+  .addLine {gap:4px; margin:0}
+  #zoneNote {margin:0}
+  #finder {grid-template-columns:minmax(0,1fr)}
+  .findInputs {justify-content:start}
+}
+@media (max-width:670px) {
+  .shell {width:calc(100% - 28px)}
+  .bar {min-height:62px; gap:3px}
+  .brand {gap:5px; font-size:1.32rem}
+  .brand img {width:28px; height:28px}
+  nav {gap:1px}
+  nav a,#lang,#share {padding:5px; font-size:.86rem; min-height:38px}
+  #share {min-width:38px}
+  #share span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  #share svg {width:1.4em; height:1.4em}
+  .headline {padding:19px 0 19px; display:grid; gap:12px}
+  .results {display:grid; grid-template-columns:minmax(0,1fr)}
+  .settingsHead {gap:6px}
+  #back {font-size:.79rem}
+  h1 {font-size:clamp(1.55rem,6.6vw,2rem)}
+  .headline p {font-size:.9rem; margin-top:5px}
+  .examples {display:flex; align-items:center; gap:9px}
+  .examples span {flex:none}
+  .examples select {min-width:0; font-size:.9rem; min-height:38px}
+  .settings {padding:10px 12px 12px}
+  .inputs {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:9px}
+  .inputs .full {grid-column:1/-1}
+  h2 {font-size:1.16rem}
+  #guests button {min-width:35px}
+  #guests .cityName {font-size:.88rem}
+  #guests .remove,#guests .swap {padding-inline:3px}
+  .rail {padding:11px; gap:5px 8px}
+  .rail h2 {font-size:1.02rem}
+  .legend {font-size:.76rem}
+  thead th,tbody th {font-size:.87rem}
+  th,td {min-width:78px; padding:9px 3px}
+  tr>:first-child {min-width:66px; padding-inline:5px}
+  thead tr>:first-child {font-size:.79rem; line-height:1.35}
+  thead th {padding-block:9px}
+  .city {display:block; overflow-wrap:normal; word-break:normal; font-size:.8rem; min-width:60px; max-width:none}
+  .clock {display:block; margin:0 auto 5px}
+  td strong {font-size:1.16rem; padding-inline:2px}
+  td .step {font-size:.72rem; display:block; margin:3px 0 0}
+  td sup {margin-left:2px}
+  td small,td .offset {font-size:.71rem}
+  .under {padding:8px 10px; flex-wrap:wrap; font-size:.84rem; gap:3px 7px}
+  .actions {display:grid; grid-template-columns:1.12fr 1fr; margin-top:17px}
+  .actions button {font-size:.89rem; padding-inline:4px}
+  #finder {margin:21px 0; padding:14px}
+  .searchInfo h2 {font-size:1.23rem}
+  .findInputs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  #find {grid-column:1/-1}
+  .pickerTop {gap:6px}
+}
+@media (max-width:370px) {
+  .brand {font-size:1.08rem; letter-spacing:-.06em}
+  .brand img {width:22px; height:22px}
+  .bar {flex-wrap:wrap}
+  .shell {width:calc(100% - 22px)}
+  nav a,#lang {padding-inline:3px}
+  .inputs input {font-size:.86rem; padding-inline:3px}
+  .settings {padding-inline:8px}
+  .examples span {font-size:.76rem}
+  #back {font-size:.74rem}
+  .settings h2 {font-size:1.02rem}
+  tr>:first-child {min-width:61px; padding-inline:4px}
+  th,td {min-width:74px; padding-inline:2px}
+  thead tr>:first-child {font-size:.74rem}
+  .city {font-size:.75rem}
+}
+@media print {
+  .mast nav,.examples,.settings,.actions,#calendarOptions,#finder,footer,#detail,#snack {display:none}
+  body {background:white}
+  .layout {display:block}
+  .sheet {box-shadow:none}
+  .shell {width:100%}
+  .rail {color:var(--ink); background:white}
+  .scroll,.board {overflow:visible}
+  th,td,tr>:first-child {font-size:9pt; min-width:0; padding:4px}
+  td strong {font-size:11pt}
+  tr {break-inside:avoid}
+  .clock {display:none}
+  .city {display:block; overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell bar">
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzE3MjAzMiIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjEyIiBmaWxsPSIjRjZFMzZBIi8+CiAgPHBhdGggZD0iTTEwIDE2SDE2VjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjAzMiIgc3Ryb2tlLXdpZHRoPSIzLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjYiIGZpbGw9IiMxNzIwMzIiLz4KICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSI0LjQiIGZpbGw9IiNGQzY5M0QiLz4KPC9zdmc+" alt="" width="37" height="37">Meeting Drift</div>
+    <nav>
+      <button id="lang" lang="zh" type="button">中文</button>
+      <a href="https://github.com/technology1521/meeting-drift" rel="noreferrer">GitHub ↗</a>
+      <button id="share" class="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3A5 5 0 0 0 13.4 3.4L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1L12 19"/></svg><span data-t="share">Copy link</span></button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <noscript>Please enable JavaScript. 请启用 JavaScript。</noscript>
+  <div class="headline">
+    <div>
+      <h1 data-t="heading">When does the meeting move?</h1>
+      <p data-t="intro">Keep the host’s local time fixed. Check every city before you send the invite.</p>
+    </div>
+    <label class="examples"><span data-t="examples">Try a schedule</span>
+      <select id="demo">
+        <option value="spring" data-t="spring">Spring in New York</option>
+        <option value="gap" data-t="gapDemo">A missing Sunday</option>
+        <option value="fold" data-t="foldDemo">Two 01:30s</option>
+        <option value="island" data-t="island">A half-hour shift</option>
+        <option value="midnight" data-t="midnight">Across the date line</option>
+        <option value="custom" disabled data-t="custom">Custom schedule</option>
+      </select>
+    </label>
+  </div>
+  <p id="badLink" class="notice" role="alert" hidden></p>
+  <div class="layout">
+    <button id="jump" class="simple" data-t="jump">Edit schedule ↓</button>
+    <section class="settings sheet" aria-labelledby="settingsTitle">
+      <div class="settingsHead">
+        <h2 id="settingsTitle" data-t="settings">Weekly meeting</h2>
+        <button id="back" class="simple" data-t="back">See times ↑</button>
+        <button class="simple" id="reset" data-t="reset">Reset</button>
+      </div>
+      <div class="inputs">
+        <label class="full"><span data-t="host">Host time zone</span><select id="host"></select></label>
+        <label><span data-t="date">First date</span><input id="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+        <label><span data-t="time">Local start</span><input id="time" type="time" required></label>
+        <label><span data-t="duration">Minutes</span><input id="duration" type="number" min="1" max="480" required></label>
+        <label><span data-t="weeks">Weeks</span><input id="weeks" type="number" min="1" max="12" required></label>
+        <label class="full" id="foldField" hidden><span data-t="foldPick">Repeated time</span><select id="fold">
+          <option value="earlier" data-t="earlier">First occurrence</option>
+          <option value="later" data-t="later">Second occurrence</option>
+        </select></label>
+      </div>
+      <div class="cities">
+        <div class="cityHead"><h3 data-t="guest">Other time zones</h3><span id="zoneCount"></span></div>
+        <ul id="guests"></ul>
+        <div class="addLine">
+          <button id="add"><span aria-hidden="true">＋</span> <span data-t="add">Add city</span></button>
+          <button class="simple" id="mine" data-t="mine">Use my zone</button>
+        </div>
+        <p id="zoneNote" role="status" hidden></p>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="resultTitle">
+      <div class="board sheet">
+        <header class="rail">
+          <h2 id="resultTitle"></h2>
+          <div class="legend"><i></i><span data-t="legend">Local time changed</span></div>
+        </header>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="resultTitle">
+          <table id="plan"></table>
+        </div>
+        <div class="under">
+          <p id="recap" role="status"></p>
+          <button id="detail" class="simple" aria-pressed="false" data-t="detail">Show offsets</button>
+        </div>
+      </div>
+      <p id="alert" class="notice" role="alert" hidden></p>
+      <div class="actions">
+        <button id="ics" class="yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4M17 3v4M12 13v5M9.5 15.5h5"/></svg><span data-t="ics">Save calendar</span></button>
+        <button id="png"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg><span data-t="png">Save PNG</span></button>
+        <button id="csv">CSV ↓</button>
+        <button id="copy" data-t="copy">Copy text</button>
+      </div>
+      <details id="calendarOptions">
+        <summary data-t="options">Calendar title and import notes</summary>
+        <label><span data-t="title">Event title · ICS only</span><input type="text" id="title" maxlength="120" autocomplete="off"></label>
+        <p data-t="import">Each week gets its own calendar event. Reimporting can create duplicates.</p>
+      </details>
+    </section>
+  </div>
+  <section id="finder" aria-labelledby="finderTitle">
+    <div class="searchInfo"><h2 id="finderTitle" data-t="finder">Find a time for everyone</h2><p data-t="finderHint">Check the same local hours in every city, every week.</p></div>
+    <div class="findInputs">
+      <label><span data-t="from">From</span><select id="open"></select></label>
+      <label><span data-t="to">Until</span><select id="close"></select></label>
+      <button id="find" class="dark" data-t="find">Compare times</button>
+    </div>
+    <div id="matches" hidden>
+      <p id="verdict" role="status"></p>
+      <div id="slots"></div>
+      <p id="basis" data-t="basis"></p>
+    </div>
+  </section>
+  <footer>
+    <p data-t="privacy">Calculated on this device. A shared link includes dates, times and zones. Your calendar title stays out of the link.</p>
+    <p data-t="rules">Future clock changes depend on your device’s time zone data. Recheck the schedule before importing.</p>
+    <a href="https://github.com/technology1521/meeting-drift/releases/latest" rel="noreferrer" data-t="offline">Get the offline HTML ↗</a>
+  </footer>
+</main>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="pickerTop"><h2 id="pickerTitle" data-t="picker">Add a time zone</h2><button id="cancel" data-t="cancel">Cancel</button></div>
+  <label><span data-t="search">City or time zone</span><input type="search" id="search" autofocus autocomplete="off"></label>
+  <div id="choices"></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="pickerTop"><h2 id="manualTitle" data-t="manual">Select and copy</h2><button id="done" data-t="done">Done</button></div>
+  <textarea id="selection" rows="10" readonly aria-labelledby="manualTitle"></textarea>
+</dialog>
+<div id="snack" role="status" hidden></div>
+<script>
+// A calendar date advances in the host's zone. Only duration uses elapsed time.
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DriftEngine = factory();
+})(globalThis, function () {
+  'use strict';
+
+  const minute = 60000;
+  const hour = 60 * minute;
+  const week = 7 * 24 * hour;
+  const formatters = new Map();
+
+  function formatter(zone) {
+    if (typeof zone !== 'string') throw new TypeError('The time zone must be a string.');
+    if (!/^[A-Za-z][A-Za-z0-9._+-]*(?:\/[A-Za-z0-9._+-]+)*$/.test(zone)) {
+      throw new RangeError('Use a named time zone, such as UTC or Europe/London.');
+    }
+    const key = zone.toLowerCase();
+    if (!formatters.has(key)) {
+      let format;
+      try {
+        format = new Intl.DateTimeFormat('en-GB', {
+          timeZone: zone, calendar: 'iso8601', numberingSystem: 'latn', hourCycle: 'h23',
+          year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+      } catch (error) {
+        if (error instanceof RangeError) throw new RangeError('Unsupported time zone.');
+        throw error;
+      }
+      formatters.set(key, format);
+    }
+    return formatters.get(key);
+  }
+
+  // Treat a wall-clock reading as UTC to get a zone-independent calendar coordinate.
+  function wall(date, time) {
+    if (typeof date !== 'string' || typeof time !== 'string') {
+      throw new TypeError('Date and time must be strings.');
+    }
+    if (!/^20\d\d-\d\d-\d\d$/.test(date)) {
+      throw new RangeError('Use a YYYY-MM-DD date from 2000 through 2099.');
+    }
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+      throw new RangeError('Use a 24-hour HH:mm time.');
+    }
+    const ms = Date.parse(date + 'T' + time + ':00Z');
+    if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0, 10) !== date) {
+      throw new RangeError('The calendar date does not exist.');
+    }
+    return ms;
+  }
+
+  function reading(ms, format) {
+    const parts = {};
+    for (const { type, value } of format.formatToParts(ms)) {
+      if (type !== 'literal') parts[type] = value;
+    }
+    const { year, month, day, hour, minute: min } = parts;
+    const clock = Date.UTC(+year, month - 1, +day, +hour, +min);
+    return {
+      date: year + '-' + month + '-' + day,
+      time: hour + ':' + min,
+      offset: clock / minute - Math.floor(ms / minute)
+    };
+  }
+
+  function local(ms, zone) {
+    if (typeof ms !== 'number') throw new TypeError('Use a numeric timestamp in milliseconds.');
+    if (!Number.isSafeInteger(ms) || !Number.isFinite(new Date(ms).getTime())) {
+      throw new RangeError('Invalid timestamp in milliseconds.');
+    }
+    return reading(ms, formatter(zone));
+  }
+
+  function instants(target, format) {
+    // Sample both sides of nearby transitions, including a full skipped day.
+    // The offset size comes from Intl. A candidate must round-trip to the exact
+    // requested minute, so skipped times stay empty and folds retain both choices.
+    const offsets = new Set();
+    for (let h = -36; h <= 36; h += 6) {
+      offsets.add(reading(target + h * hour, format).offset);
+    }
+    const result = [];
+    for (const offset of offsets) {
+      const candidate = target - offset * minute;
+      if (reading(candidate, format).offset === offset) result.push(candidate);
+    }
+    return result.sort((a, b) => a - b);
+  }
+
+  function resolve(date, time, zone) {
+    return instants(wall(date, time), formatter(zone));
+  }
+
+  function integer(value, name, max) {
+    if (typeof value !== 'number') throw new TypeError(name + ' must be a number.');
+    if (!Number.isInteger(value) || value < 1 || value > max) {
+      throw new RangeError(name + ' must be an integer between 1 and ' + max + '.');
+    }
+  }
+
+  function plan(options) {
+    if (!options || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('Pass a meeting configuration object.');
+    }
+    const { date, time, zones, weeks, duration, fold } = options;
+    const first = wall(date, time);
+    integer(weeks, 'Weeks', 12);
+    integer(duration, 'Duration in minutes', 480);
+    if (fold !== 'earlier' && fold !== 'later') {
+      throw new RangeError('Choose earlier or later for repeated times.');
+    }
+    if (!Array.isArray(zones)) throw new TypeError('Pass an array of named time zones.');
+    if (zones.length < 1 || zones.length > 8) throw new RangeError('Choose 1 to 8 time zones.');
+    const formats = Array.from(zones, formatter);
+    if (new Set(formats.map(f => f.resolvedOptions().timeZone)).size !== zones.length) {
+      throw new RangeError('Choose distinct time zones.');
+    }
+    return Array.from({ length: weeks }, (_, index) => {
+      const target = first + index * week;
+      const date = new Date(target).toISOString().slice(0, 10);
+      const choices = instants(target, formats[0]);
+      if (!choices.length) return { date, kind: 'gap', start: null, end: null, locals: [] };
+      const kind = choices.length > 1 ? 'fold' : 'normal';
+      const start = fold === 'earlier' ? choices[0] : choices[choices.length - 1];
+      const end = start + duration * minute;
+      const locals = formats.map((format, i) => {
+        const from = reading(start, format);
+        const to = reading(end, format);
+        return { zone: zones[i], ...from, endDate: to.date, endTime: to.time, endOffset: to.offset };
+      });
+      return { date, kind, start, end, locals };
+    });
+  }
+
+  return Object.freeze({ plan, resolve, local });
+});
+</script>
+<script>
+// Each UTC event represents the instant chosen for one host date.
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DriftExport = factory();
+})(globalThis, function () {
+  'use strict';
+
+  const crlf = '\r\n';
+  const pad = n => String(n).padStart(2, '0');
+
+  function randomId() {
+    const crypto = globalThis.crypto;
+    if (crypto && crypto.randomUUID) return crypto.randomUUID();
+    if (crypto && crypto.getRandomValues) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+    if (typeof require === 'function') return require('node:crypto').randomUUID();
+    throw new Error('Secure random IDs are unavailable.');
+  }
+
+  function utc(ms) {
+    if (!Number.isSafeInteger(ms)) throw new RangeError('Invalid timestamp.');
+    const iso = new Date(ms).toISOString();
+    if (iso.length !== 24) throw new RangeError('Expected a four-digit year.');
+    return iso.slice(0, 19).replace(/[-:]/g, '') + 'Z';
+  }
+
+  // RFC 5545 sections 3.3.11 and 3.1. Escape TEXT before folding. The space
+  // starting each continuation line also counts towards its 75 octets.
+  function summary(title) {
+    if (typeof title !== 'string') throw new TypeError('Use a text title.');
+    return title.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ud800-\udfff]/gu, '\ufffd')
+      .replace(/[\\;,]/g, '\\$&').replace(/\r\n?|\n/g, '\\n');
+  }
+
+  function fold(line) {
+    let result = '';
+    let size = 0;
+    for (const character of line) {
+      const n = character.codePointAt(0);
+      const bytes = n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+      if (size + bytes > 75) {
+        result += crlf + ' ';
+        size = 1;
+      }
+      result += character;
+      size += bytes;
+    }
+    return result;
+  }
+
+  function ics(rows, { title = 'Weekly meeting', stamp = Date.now(), uidBase } = {}) {
+    if (!Array.isArray(rows) || !rows.length || rows.some(row => row.kind === 'gap')) {
+      throw new RangeError('Choose at least one meeting and resolve all skipped times.');
+    }
+    // RFC 7986 section 5.3 limits opaque IDs to short IANA tokens.
+    if (uidBase !== undefined && (typeof uidBase !== 'string' || !/^[A-Za-z0-9-]{1,200}$/.test(uidBase))) {
+      throw new RangeError('Use a short, nonempty identifier for uidBase.');
+    }
+    const created = utc(stamp);
+    const label = summary(title);
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meeting Drift//Calendar 1.0//EN'];
+    for (const [index, row] of rows.entries()) {
+      const start = utc(row.start);
+      const end = utc(row.end);
+      if ((row.kind !== 'normal' && row.kind !== 'fold') || end <= start) {
+        throw new RangeError('Each meeting must have a valid start and a later end.');
+      }
+      const uid = uidBase === undefined ? randomId() : uidBase + '-' + (index + 1);
+      lines.push('BEGIN:VEVENT', 'UID:' + uid, 'DTSTAMP:' + created, 'DTSTART:' + start,
+        'DTEND:' + end, 'SUMMARY:' + label, 'END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join(crlf) + crlf;
+  }
+
+  function offset(minutes) {
+    if (!Number.isInteger(minutes) || Math.abs(minutes) >= 1440) throw new RangeError('Invalid UTC offset.');
+    const absolute = Math.abs(minutes);
+    return 'UTC' + (minutes < 0 ? '-' : '+') + pad(Math.floor(absolute / 60)) + ':' + pad(absolute % 60);
+  }
+
+  // Compare calendar dates only. Elapsed time through a clock change can
+  // differ from the difference between the two wall-clock readings.
+  function day(date) {
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new RangeError('Invalid calendar date.');
+    }
+    const time = Date.parse(date + 'T00:00:00Z');
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
+      throw new RangeError('Invalid calendar date.');
+    }
+    return time / 86400000;
+  }
+
+  function clock(date, time, minutes, hostDay) {
+    if (typeof time !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+      throw new RangeError('Invalid local time.');
+    }
+    return { date, time, offset: offset(minutes), delta: day(date) - hostDay };
+  }
+
+  function visits(rows, zones, header, visit) {
+    if (!Array.isArray(zones) || !zones.length) throw new RangeError('Choose a host time zone.');
+    for (const zone of zones) {
+      if (typeof zone !== 'string' || !/^[A-Za-z][A-Za-z0-9._+-]*(?:\/[A-Za-z0-9._+-]+)*$/.test(zone)) {
+        throw new RangeError('Use named time zones.');
+      }
+    }
+    for (const row of rows) {
+      const hostDay = day(row.date);
+      if (!['normal', 'gap', 'fold'].includes(row.kind)) throw new RangeError('Invalid meeting kind.');
+      header(row);
+      if (row.kind === 'gap') {
+        for (const zone of zones) visit(row, zone, null, null);
+        continue;
+      }
+      if (row.locals.length !== zones.length) throw new RangeError('Missing local times.');
+      for (const [index, zone] of zones.entries()) {
+        const item = row.locals[index];
+        if (!item || item.zone !== zone) throw new RangeError('Local time zones are out of order.');
+        visit(row, zone, clock(item.date, item.time, item.offset, hostDay),
+          clock(item.endDate, item.endTime, item.endOffset, hostDay));
+      }
+    }
+  }
+
+  function csv(rows, zones) {
+    const lines = ['host_date,kind,zone,start_date,start_time,start_utc_offset,start_day_delta,' +
+      'end_date,end_time,end_utc_offset,end_day_delta'];
+    const fields = part => part ? [part.date, part.time, part.offset, part.delta] : ['', '', '', ''];
+    // Only controlled values and validated date, time and zone strings enter cells.
+    visits(rows, zones, () => {}, (row, zone, start, end) => {
+      lines.push([row.date, row.kind, zone, ...fields(start), ...fields(end)].join(','));
+    });
+    return lines.join(crlf) + crlf;
+  }
+
+  function text(rows, zones, lang = 'en') {
+    const zh = /^zh(?:-|$)/i.test(lang);
+    const lines = [];
+    function format(part) {
+      let change = '';
+      if (part.delta) {
+        const n = Math.abs(part.delta);
+        if (zh) change = '（' + (part.delta > 0 ? '晚' : '早') + n + '天）';
+        else change = ' (' + n + (n === 1 ? ' day' : ' days') + (part.delta > 0 ? ' later)' : ' earlier)');
+      }
+      return part.date + ' ' + part.time + ' ' + part.offset + change;
+    }
+    visits(rows, zones, row => {
+      if (!lines.length) lines.push((zh ? '主持时区 ' : 'Host zone ') + zones[0]);
+      lines.push('', row.date + (row.kind === 'fold' ? (zh ? ' · 重复时刻' : ' · Repeated time (fold)') :
+        row.kind === 'gap' ? (zh ? ' · 跳时，主持时区不存在这个时刻' : ' · Skipped time (gap) in the host zone') : ''));
+    }, (row, zone, start, end) => {
+      if (row.kind === 'gap') return;
+      const nextDay = start.date !== end.date ? (zh ? ' · 跨日' : ' · Crosses midnight') : '';
+      lines.push('  ' + zone + '  ' + format(start) + ' → ' + format(end) + nextDay);
+    });
+    return lines.join('\n');
+  }
+
+  return Object.freeze({ ics, csv, text });
+});
+</script>
+<script>
+// Rank weekly host times by actual meeting minutes outside each local window.
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
+  else root.DriftFinder = factory(root.DriftEngine);
+})(globalThis, function (engine) {
+  'use strict';
+
+  const minute = 60000;
+  const minutesOfDay = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+  const clock = n => String(Math.floor(n / 60)).padStart(2, '0') + (n % 60 ? ':30' : ':00');
+
+  function outside(meeting, city, duration, open, close, cache) {
+    if (city.offset === city.endOffset) {
+      // The meeting is at most eight hours long. A midnight crossing may use
+      // parts of two successive daily windows, even with a constant offset.
+      const start = minutesOfDay(city.time);
+      const end = start + duration;
+      const overlap = day => Math.max(0, Math.min(end, day + close) - Math.max(start, day + open));
+      return duration - overlap(0) - overlap(1440);
+    }
+    // Charge only actual minutes in [start, end). A repeated minute counts
+    // twice if attended twice. A skipped local minute never occurred.
+    let missed = 0;
+    for (let ms = meeting.start; ms < meeting.end; ms += minute) {
+      if (!cache.has(ms)) {
+        const at = minutesOfDay(engine.local(ms, city.zone).time);
+        cache.set(ms, at < open || at >= close);
+      }
+      if (cache.get(ms)) missed++;
+    }
+    return missed;
+  }
+
+  function find(options) {
+    // Validate the original time, including an off-grid start such as 09:15.
+    // A gap in that original plan does not invalidate other candidate times.
+    const original = engine.plan(options);
+    const { open = 480, close = 1200, duration, zones, time } = options;
+    if (typeof open !== 'number' || typeof close !== 'number') {
+      throw new TypeError('Open and close must be numbers of minutes from midnight.');
+    }
+    if (!Number.isInteger(open) || !Number.isInteger(close) || open < 0 || close > 1440 || open >= close) {
+      throw new RangeError('Use whole minutes with 0 <= open < close <= 1440.');
+    }
+    const target = minutesOfDay(time);
+    const caches = zones.map(() => new Map());
+    const candidates = [];
+    for (let n = 0; n < 1440; n += 30) {
+      const time = clock(n);
+      const meetings = n === target ? original : engine.plan({ ...options, time });
+      if (meetings.some(meeting => meeting.kind === 'gap')) continue;
+      let worst = 0, total = 0, affected = 0;
+      for (const meeting of meetings) {
+        for (const [i, city] of meeting.locals.entries()) {
+          const missed = outside(meeting, city, duration, open, close, caches[i]);
+          worst = Math.max(worst, missed);
+          total += missed;
+          if (missed) affected++;
+        }
+      }
+      candidates.push({ time, worst, total, affected, matches: total === 0 });
+    }
+    // Distance is measured on the same host date. Prefer the earlier time on a tie.
+    const distance = row => Math.abs(minutesOfDay(row.time) - target);
+    return candidates.sort((a, b) => a.worst - b.worst || a.total - b.total ||
+      distance(a) - distance(b) || minutesOfDay(a.time) - minutesOfDay(b.time));
+  }
+
+  return Object.freeze({ find });
+});
+</script>
+<script>
+// Draw the checked schedule as a single local PNG source. No form or URL reads.
+(function (root) {
+  'use strict';
+
+  const ink = '#172032', yellow = '#F6E36A', orange = '#FC693D';
+  const blue = '#D3E6FF', paper = '#F9F8F2', grey = '#44526A';
+  const day = date => Date.parse(date + 'T00:00:00Z') / 86400000;
+  const pad = n => String(n).padStart(2, '0');
+
+  function offset(n) {
+    const abs = Math.abs(n);
+    return 'UTC' + (n < 0 ? '-' : '+') + pad(Math.floor(abs / 60)) + ':' + pad(abs % 60);
+  }
+
+  function valid(ok) {
+    if (!ok) throw new RangeError('Invalid weekly schedule.');
+  }
+
+  function validDate(date) {
+    valid(typeof date === 'string' && /^\d{4}-\d\d-\d\d$/.test(date) &&
+      Number.isInteger(day(date)) && new Date(day(date) * 86400000).toISOString().slice(0, 10) === date);
+  }
+
+  function checkClock(date, time, minutes, instant) {
+    validDate(date);
+    valid(typeof time === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time));
+    valid(Number.isInteger(minutes) && Math.abs(minutes) <= 1440 &&
+      Date.parse(date + 'T' + time + ':00Z') - minutes * 60000 === instant);
+  }
+
+  // Keep the export independent of optional meeting titles, attendees and notes.
+  function schedule(rows, zones) {
+    valid(Array.isArray(rows) && rows.length >= 1 && rows.length <= 12);
+    valid(Array.isArray(zones) && zones.length >= 1 && zones.length <= 8);
+    for (const zone of zones) {
+      valid(typeof zone === 'string' && /^[A-Za-z][A-Za-z0-9._+-]*(?:\/[A-Za-z0-9._+-]+)*$/.test(zone));
+      new Intl.DateTimeFormat('en', { timeZone: zone });
+    }
+    let duration, previous;
+    const weeks = [];
+    for (const row of rows) {
+      validDate(row.date);
+      valid(Array.isArray(row.locals));
+      if (row.kind === 'gap') {
+        valid(row.start === null && row.end === null && row.locals.length === 0);
+        weeks.push({ date: row.date, gap: true });
+        continue;
+      }
+      valid((row.kind === 'normal' || row.kind === 'fold') && row.locals.length === zones.length);
+      const minutes = (row.end - row.start) / 60000;
+      valid(Number.isInteger(minutes) && minutes >= 1 && minutes <= 480 &&
+        (duration === undefined || duration === minutes));
+      duration = minutes;
+      const cells = zones.map((zone, i) => {
+        const here = row.locals[i];
+        valid(here && here.zone === zone && (i || here.date === row.date));
+        checkClock(here.date, here.time, here.offset, row.start);
+        checkClock(here.endDate, here.endTime, here.endOffset, row.end);
+        const delta = day(here.date) - day(row.date);
+        const before = previous && previous[i];
+        const shifted = !!before && (here.time !== before.time || delta !== before.delta);
+        const offsetChanged = !!before && here.offset !== before.offset;
+        const dates = here.endDate !== here.date ? here.date + ' → ' + here.endDate : delta ? here.date : '';
+        const offsets = offset(here.offset) + (here.endOffset === here.offset ? '' : ' → ' + offset(here.endOffset));
+        return { time: here.time, end: here.endTime, startDate: here.date, delta, offset: here.offset, shifted, offsetChanged, dates, offsets };
+      });
+      previous = cells;
+      weeks.push({ date: row.date, fold: row.kind === 'fold', cells });
+    }
+    return { weeks, duration };
+  }
+
+  function draw(rows, zones, lang = 'en') {
+    const { weeks, duration } = schedule(rows, zones);
+    const zh = lang === 'zh';
+    const tr = (english, chinese) => zh ? chinese : english;
+    const sample = weeks.find(w => w.cells);
+    const hasDates = weeks.some(w => w.cells && w.cells.some(c => c.dates));
+    const columns = Math.ceil(zones.length / Math.ceil(zones.length / 4));
+    const groups = Math.ceil(zones.length / columns);
+    const width = Math.max(1120, 350 + columns * 385);
+    const rowHeight = hasDates ? 137 : 111;
+    const top = 210, heading = 117, between = 42, foot = 139;
+    const tableH = heading + rowHeight * weeks.length;
+    const height = top + groups * tableH + (groups - 1) * between + foot;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const sans = '"Segoe UI", "Microsoft YaHei", Arial, sans-serif';
+    const mono = 'Consolas, "SFMono-Regular", monospace';
+
+    function box(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    function dot(x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function line(x, y, x2, y2, color, size = 2) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = size;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function label(value, x, y, max, size, color = ink, weight = 700, face = sans, align = 'center') {
+      do {
+        ctx.font = weight + ' ' + size + 'px ' + face;
+      } while (ctx.measureText(value).width > max && --size >= 13);
+      ctx.fillStyle = color;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = align;
+      ctx.fillText(value, x, y, max);
+    }
+
+    function clock(x, y, time) {
+      dot(x, y, 61, ink);
+      dot(x, y, 54, paper);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 12; i++) {
+        const angle = i * Math.PI / 6;
+        const sx = Math.sin(angle), sy = -Math.cos(angle);
+        line(x + 43 * sx, y + 43 * sy, x + 47 * sx, y + 47 * sy, ink, i % 3 ? 2 : 4);
+      }
+      if (time) {
+        const [h, m] = time.split(':').map(Number);
+        for (const [angle, length] of [[(h + m / 60) * Math.PI / 6, 26], [m * Math.PI / 30, 36]]) {
+          line(x, y, x + length * Math.sin(angle), y - length * Math.cos(angle), ink, 7);
+        }
+        dot(x, y, 6, orange);
+      } else {
+        line(x - 20, y, x + 20, y, ink, 7);
+      }
+      ctx.lineCap = 'butt';
+    }
+
+    box(0, 0, width, height, yellow);
+    clock(111, 103, sample && sample.cells[0].time);
+    label('Meeting Drift', 203, 72, width - 635, 69, ink, 900, sans, 'left');
+    const host = tr('Host', '主持时区') + '   ' + zones[0] + (sample ? '   ' + sample.cells[0].time : '');
+    label(host, 205, 148, width - 615, 36, ink, 700, sans, 'left');
+    const count = weeks.length + tr(weeks.length === 1 ? ' week' : ' weeks', ' 周');
+    const span = duration ? count + '   /   ' + duration + tr(' min', ' 分钟') : count;
+    label(span, width - 50, 77, 350, 36, ink, 800, sans, 'right');
+    label(tr('LOCAL TIMES', '各地时间'), width - 50, 147, 300, 29, ink, 700, zh ? sans : mono, 'right');
+
+    const left = 44, dateWidth = 262;
+    const fullWidth = width - left * 2;
+    const days = zh ? ['周日','周一','周二','周三','周四','周五','周六'] :
+      ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+    function drawCell(cell, x, y, w) {
+      const cx = x + w / 2;
+      const center = y + (hasDates ? 36 : rowHeight / 2 - 18);
+      if (cell.shifted) box(cx - 166, center - 28, 332, 56, orange);
+      const interval = cell.time + ' → ' + cell.end;
+      label(interval, cx, center, 305, 42, ink, 800, mono);
+      if (cell.offsetChanged) dot(cx - (cell.offsets.includes('→') ? 167 : 85), center + 43, 7, ink);
+      label(cell.offsets, cx, center + 43, w - 50, 26, ink, 600, mono);
+      if (hasDates) label(cell.dates || cell.startDate, cx, center + 77, w - 24, 25, grey, 600, mono);
+    }
+
+    function drawGroup(start, y) {
+      const subset = zones.slice(start, start + columns);
+      const w = (fullWidth - dateWidth) / subset.length;
+      box(left + 6, y + 7, fullWidth, tableH, ink);
+      box(left, y, fullWidth, tableH, paper);
+      box(left, y, fullWidth, heading, ink);
+      label(tr('Host date', '主持地日期'), left + dateWidth / 2, y + 44, dateWidth - 20, 34, paper);
+      const section = groups > 1 ? pad(1 + start / columns) + ' / ' + pad(groups) : tr('WEEKLY', '每周');
+      label(section, left + dateWidth / 2, y + 87, dateWidth - 20, 24, yellow, 700, zh ? sans : mono);
+
+      subset.forEach((zone, i) => {
+        const cx = left + dateWidth + (i + .5) * w;
+        const name = zone.split('/').pop().replaceAll('_', ' ');
+        label(name, cx, y + 43, w - 30, 39, start + i === 0 ? yellow : paper, 800);
+        label(zone, cx, y + 90, w - 28, 24, blue, 500, mono);
+      });
+
+      weeks.forEach((week, r) => {
+        const ry = y + heading + r * rowHeight;
+        const center = ry + rowHeight / 2;
+        if (r % 2 === 1) box(left, ry, fullWidth, rowHeight, blue);
+        if (week.gap) {
+          box(left, ry, fullWidth, rowHeight, ink);
+          box(left + 2, ry + 3, dateWidth - 3, rowHeight - 6, yellow);
+        }
+        line(left, ry, left + fullWidth, ry, ink);
+        const dateX = left + dateWidth / 2;
+        label(week.date, dateX, center - 18, dateWidth - 20, 35, ink, 800, mono);
+        const weekday = days[new Date(week.date + 'T00:00:00Z').getUTCDay()];
+        if (week.fold) box(left + 13, center + 5, dateWidth - 26, 38, yellow);
+        label(week.fold ? tr('Repeated time · fold', '重复时刻') : weekday,
+          dateX, center + 25, dateWidth - 36, 24, ink);
+        if (week.gap) {
+          label(tr('No meeting · Host time skipped (gap)', '本周跳过 · 主持地不存在该时刻'),
+            left + (fullWidth + dateWidth) / 2, center, fullWidth - dateWidth - 50, 35, paper);
+        } else {
+          subset.forEach((zone, i) => {
+            const x = left + dateWidth + i * w;
+            if (i) {
+              ctx.setLineDash([7, 8]);
+              line(x, ry + 8, x, ry + rowHeight - 8, grey, 1.5);
+              ctx.setLineDash([]);
+            }
+            drawCell(week.cells[start + i], x, ry, w);
+          });
+        }
+      });
+      line(left + dateWidth, y + heading, left + dateWidth, y + tableH, ink, 3);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(left, y, fullWidth, tableH);
+      dot(left, y + heading, 10, yellow);
+      dot(left + fullWidth + 5, y + heading, 11, yellow);
+    }
+
+    for (let i = 0; i < groups; i++) drawGroup(i * columns, top + i * (tableH + between));
+    const footer = height - foot + 56;
+    if (!sample) {
+      label(tr('No valid start time in the host zone. Choose another local time.',
+        '主持时区没有这个开始时刻，请另选当地时间。'), left, footer + 22, fullWidth, 30, ink, 700, sans, 'left');
+      return canvas;
+    }
+    box(left, footer - 13, 40, 26, orange);
+    label(tr('Local start changed', '当地开始时间有变化'), left + 56, footer, 362, 25, ink, 700, sans, 'left');
+    dot(left + 431, footer, 7, ink);
+    label(tr('Start offset changed', '开始时的 UTC 偏移有变化'), left + 451, footer, width - 565, 25, ink, 700, sans, 'left');
+    label(tr('Start → end. Dates follow each local clock. UTC offsets distinguish repeated times.',
+      '开始 → 结束。日期以各地日历为准。重复时刻以 UTC 偏移区分。'),
+      left, footer + 47, fullWidth, 25, ink, 500, sans, 'left');
+    return canvas;
+  }
+
+  root.DriftPoster = Object.freeze({ draw });
+})(globalThis);
+</script>
+<script>
+(function (root, factory) {
+  'use strict'
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../engine.js'))
+  else root.DriftState = factory(root.DriftEngine)
+})(globalThis,function (engine) {
+  'use strict'
+  const base = {
+    date:'2027-03-08', time:'09:00', zones:['America/New_York','Europe/London','Asia/Shanghai'],
+    weeks:5, duration:45, fold:'earlier', open:480, close:1200
+  }
+  const demos = {
+    spring:{},
+    gap:{date:'2027-03-07',time:'02:30',weeks:3},
+    fold:{date:'2027-10-31',time:'01:30',weeks:3},
+    island:{date:'2027-03-29',time:'09:00',weeks:3,zones:['Asia/Tokyo','Australia/Lord_Howe','Australia/Sydney']},
+    midnight:{date:'2027-12-27',time:'00:15',weeks:3,zones:['Pacific/Kiritimati','Pacific/Honolulu','Asia/Kathmandu']}
+  }
+  function example(which) {
+    if (!Object.hasOwn(demos,which)) throw Error('Unknown sample')
+    const config = {...base,...demos[which]}
+    return {...config,zones:config.zones.slice()}
+  }
+  function validate(config) {
+    engine.plan(config)
+    const {open,close} = config
+    if (![open,close].every(n=>Number.isInteger(n) && n%30===0) || open<0 || close>1440 || open>=close)
+      throw RangeError('Invalid hours')
+    return config
+  }
+  function parse(fragment) {
+    if (!fragment || fragment==='#') return example('spring')
+    if (fragment.length>1400) throw RangeError('Invalid link')
+    const params = new URLSearchParams(fragment.replace(/^#/,''))
+    const fields = ['date','time','zones','weeks','duration','fold','open','close']
+    if (Array.from(params).length!==fields.length || !fields.every(k=>params.has(k)))
+      throw Error('Incomplete schedule')
+    const value = Object.fromEntries(params)
+    value.zones = value.zones.split(',')
+    for (const key of ['weeks','duration','open','close']) {
+      if (!/^\d{1,4}$/.test(value[key])) throw Error('Invalid value')
+      value[key] = Number(value[key])
+    }
+    return validate(value)
+  }
+  function link(config,lang) {
+    const {date,time,zones,weeks,duration,fold,open,close} = validate(config)
+    const params = new URLSearchParams({date,time,zones:zones.join(','),weeks,duration,fold,open,close})
+    return 'https://technology1521.github.io/meeting-drift/?lang='+(lang==='zh'?'zh':'en')+'#'+params
+  }
+  function delta(date,ref) {return Math.round((Date.parse(date)-Date.parse(ref))/86400000)}
+  function startMinute(local,host) {
+    return delta(local.date,host)*1440+60*Number(local.time.slice(0,2))+Number(local.time.slice(3))
+  }
+  function changes(rows) {
+    let previous
+    return rows.map(row=>{
+      if (row.kind==='gap') return []
+      const now = row.locals.map(item=>startMinute(item,row.date))
+      const diff = now.map((n,i)=>previous?n-previous[i]:0)
+      previous = now
+      return diff
+    })
+  }
+  return Object.freeze({example,parse,link,delta,changes})
+})
+</script>
+<script>
+'use strict'
+const DriftText = {
+  en:{
+    page:'Meeting Drift · Weekly meetings across time zones',
+    share:'Copy link', heading:'When does the meeting move?',
+    intro:'Keep the host’s local time fixed. Check every city before you send the invite.',
+    examples:'Try a schedule',spring:'Spring in New York',gapDemo:'A missing hour',foldDemo:'Two 01:30s',
+    island:'A half-hour shift',midnight:'Across the date line',custom:'Custom schedule',
+    jump:'Edit schedule ↓',back:'See times ↑',settings:'Weekly meeting',reset:'Reset',host:'Host time zone',date:'First date',time:'Local start',
+    duration:'Minutes',weeks:'Weeks',foldPick:'Repeated time',earlier:'First occurrence',later:'Second occurrence',
+    guest:'Other time zones',add:'Add city',mine:'Use my zone',legend:'Local start changed',
+    detail:'Show offsets',hide:'Hide offsets',ics:'Save calendar',png:'Save PNG',copy:'Copy text',
+    options:'Calendar title and import notes',title:'Event title · ICS only',
+    import:'Each week gets its own UTC event with a new ID. Importing more than once can create duplicates. No invitations are sent.',
+    finder:'Find a time for everyone',finderHint:'Check the same local hours in every city, every week.',
+    from:'From',to:'Until',find:'Compare times',
+    basis:'Starts are 30 minutes apart. We count meeting minutes outside the window for each city and week. We minimize the worst case, then the total, then the distance from your start time. Missing starts are excluded.',
+    privacy:'Calculations stay on this device. A shared link includes the schedule, hours and zones. Your title appears only in the calendar file.',
+    rules:'Future clock changes depend on your device’s time zone data. Recheck before importing.',
+    offline:'Get the offline HTML ↗',picker:'Add a time zone',edit:'Change time zone',cancel:'Cancel',search:'City or time zone',
+    manual:'Select and copy',done:'Done',label:'Host date',hostTag:'Host',gap:'This time does not exist in the host zone.',
+    gapFix:'Choose a different start to save a calendar. The host clock skips this time on',
+    folded:'The host clock shows this time twice on',inside:'A clock changes during a meeting. Check both offsets.',
+    bad:'This link has an invalid schedule or an unsupported time zone. Showing the spring example.',
+    invalid:'Use a valid date in 2000–2099, a start time, 1–480 whole minutes and 1–12 whole weeks.',
+    invalidHours:'Use an end time later than the start of the daily window.',
+    remove:'Remove',promote:'Make host and keep the entered date and time',change:'Change',
+    present:'This zone is already on the board.',unknown:'Your browser does not provide a supported time zone.',
+    noCity:'No matching city. Try its IANA name, such as Europe/Rome.',linkOK:'Schedule link copied',textOK:'Schedule copied',
+    pngError:'The browser could not save this picture.',calendarError:'Calendar export is unavailable. Try a different browser.',
+    noSlots:'No half-hour start exists in every week. Try a different first date.',
+    allFit:'Fits every week',set:'Use',selected:'Selected',suggest:'Here are the closest starts.',
+    laterDay:'day(s) later',earlierDay:'day(s) earlier'
+  },
+  zh:{
+    page:'Meeting Drift · 跨时区周会排期',
+    share:'复制链接',heading:'这场周会，哪一周会变？',
+    intro:'固定主持时间，发邀请前先看各地的变化。',
+    examples:'试试示例',spring:'纽约的春季周会',gapDemo:'消失的一小时',foldDemo:'两个 01:30',
+    island:'半小时的变化',midnight:'跨过国际日期变更线',custom:'自定义排期',
+    jump:'修改排期 ↓',back:'查看排期 ↑',settings:'每周开会时间',reset:'重置',host:'主持时区',date:'首次日期',time:'当地开始时间',
+    duration:'时长（分钟）',weeks:'周数',foldPick:'遇到重复时刻',earlier:'选第一次',later:'选第二次',
+    guest:'其他时区',add:'添加城市',mine:'加上本机时区',legend:'当地开始时间有变化',
+    detail:'显示 UTC 偏移',hide:'隐藏 UTC 偏移',ics:'保存日历',png:'保存图片',copy:'复制排期',
+    options:'日历标题与导入说明',title:'会议标题（仅写入 ICS）',
+    import:'每周生成一个独立的 UTC 日历事件，每次导出都会使用新编号。重复导入可能产生重复事件。导出不会发送邀请。',
+    finder:'找一个大家都方便的时间',finderHint:'为所有城市设定相同的当地时段，检查每周能否在时段内开完会。',
+    from:'最早开始',to:'最晚结束',find:'比较时间',
+    basis:'每半小时试一次，按城市和周次计算超出时段的实际分钟数。先减少最严重的一次，再减少累计分钟数，最后选最接近原定时间的方案。若某周不存在该时刻，就跳过这个方案。',
+    privacy:'计算在本机完成。分享链接包含排期、时段和时区。会议标题仅写入日历文件。',
+    rules:'未来的时钟变化以设备上的时区数据为准。导入前请再次核对。',
+    offline:'下载离线 HTML ↗',picker:'添加时区',edit:'更换时区',cancel:'取消',search:'城市或时区名称',
+    manual:'选中并复制',done:'完成',label:'日期',hostTag:'主持',gap:'主持时区不存在这个时刻。',
+    gapFix:'更换开始时间后才能保存日历。主持时区跳过该时刻的日期为',
+    folded:'主持时区在以下日期有两次这个时刻',inside:'会议期间发生时钟变化，请核对起止时间的 UTC 偏移。',
+    bad:'链接中的排期有误，或本机不支持其中的时区。已显示纽约春季示例。',
+    invalid:'请填写 2000 至 2099 年的有效日期、开始时间、1 至 480 整分钟和 1 至 12 整周。',
+    invalidHours:'每天的最晚结束时间需要晚于最早开始时间。',
+    remove:'移除',promote:'改为主持时区，沿用填写的日期和时间',change:'更换',
+    present:'时间表已包含这个时区。',unknown:'浏览器没有提供支持的本机时区。',
+    noCity:'没有找到该城市。试试时区名，例如 Europe/Rome。',linkOK:'已复制排期链接',textOK:'已复制排期',
+    pngError:'浏览器无法保存这张图片。',calendarError:'暂时无法保存日历，请尝试其他浏览器。',
+    noSlots:'没有一个整点或半点在每周都存在，请换一个首次日期。',
+    allFit:'每一周都合适',set:'采用',selected:'已选',suggest:'以下是最接近的方案。',
+    laterDay:'天后',earlierDay:'天前'
+  }
+}
+const DriftCities = {
+  New_York:'纽约',Chicago:'芝加哥',Denver:'丹佛',Los_Angeles:'洛杉矶',Phoenix:'菲尼克斯',
+  Anchorage:'安克雷奇',Toronto:'多伦多',Vancouver:'温哥华',Halifax:'哈利法克斯',Montreal:'蒙特利尔',
+  Mexico_City:'墨西哥城',Sao_Paulo:'圣保罗',Buenos_Aires:'布宜诺斯艾利斯',Lima:'利马',Bogota:'波哥大',
+  Santiago:'圣地亚哥',Detroit:'底特律',Montevideo:'蒙得维的亚',Caracas:'加拉加斯',St_Johns:'圣约翰斯',
+  London:'伦敦',Berlin:'柏林',Paris:'巴黎',Stockholm:'斯德哥尔摩',Helsinki:'赫尔辛基',Moscow:'莫斯科',
+  Copenhagen:'哥本哈根',Lisbon:'里斯本',Rome:'罗马',Warsaw:'华沙',Zurich:'苏黎世',Madrid:'马德里',
+  Dublin:'都柏林',Istanbul:'伊斯坦布尔',Brussels:'布鲁塞尔',Athens:'雅典',Amsterdam:'阿姆斯特丹',
+  Oslo:'奥斯陆',Vienna:'维也纳',Prague:'布拉格',Kyiv:'基辅',Kiev:'基辅',Reykjavik:'雷克雅未克',
+  Shanghai:'上海',Tokyo:'东京',Singapore:'新加坡',Hong_Kong:'香港',Macau:'澳门',Taipei:'台北',
+  Seoul:'首尔',Bangkok:'曼谷',Jakarta:'雅加达',Manila:'马尼拉',Kuala_Lumpur:'吉隆坡',Dubai:'迪拜',
+  Kolkata:'加尔各答',Calcutta:'加尔各答',Kathmandu:'加德满都',Katmandu:'加德满都',Dhaka:'达卡',Karachi:'卡拉奇',
+  Jerusalem:'耶路撒冷',Tel_Aviv:'特拉维夫',Riyadh:'利雅得',Ho_Chi_Minh:'胡志明市',Saigon:'胡志明市',
+  Urumqi:'乌鲁木齐',Tehran:'德黑兰',Colombo:'科伦坡',Yangon:'仰光',Rangoon:'仰光',
+  Honolulu:'檀香山',Kiritimati:'圣诞岛',Auckland:'奥克兰',Apia:'阿皮亚',Fiji:'斐济',Chatham:'查塔姆群岛',
+  Lord_Howe:'豪勋爵岛',Sydney:'悉尼',Melbourne:'墨尔本',Brisbane:'布里斯班',Perth:'珀斯',
+  Darwin:'达尔文',Adelaide:'阿德莱德',Hobart:'霍巴特',Cairo:'开罗',Casablanca:'卡萨布兰卡',
+  Nairobi:'内罗毕',Lagos:'拉各斯',Johannesburg:'约翰内斯堡',Accra:'阿克拉'
+}
+const DriftAliases = {
+  Shanghai:'北京 北京时间 中国 深圳 广州 杭州 成都 重庆 西安 beijing china shenzhen guangzhou',
+  New_York:'boston washington eastern nyc 纽约市 波士顿 华盛顿 美东',
+  Los_Angeles:'san francisco seattle san jose pacific 旧金山 西雅图 美西',
+  Chicago:'dallas houston central 达拉斯 休斯敦',Denver:'mountain',
+  London:'uk britain england 英国',Berlin:'germany 德国',Paris:'france 法国',Tokyo:'日本 japan',
+  Calcutta:'kolkata india mumbai delhi 印度 孟买 德里',Kolkata:'calcutta india mumbai delhi 印度 孟买 德里',
+  Katmandu:'kathmandu nepal 尼泊尔',Kathmandu:'katmandu nepal 尼泊尔',Kiev:'kyiv',Kyiv:'kiev',
+  Saigon:'ho chi minh',Ho_Chi_Minh:'saigon',Rangoon:'yangon',Yangon:'rangoon'
+}
+</script>
+<script>
+'use strict'
+;(() => {
+  const $ = id=>document.getElementById(id)
+  const el = (tag,cls='',text='')=>{
+    const n = document.createElement(tag)
+    if (cls) n.className = cls
+    n.textContent = text
+    return n
+  }
+  const pad = n=>String(n).padStart(2,'0')
+  const hhmm = n=>pad(Math.floor(n/60))+':'+pad(n%60)
+  const utc = n=>'UTC'+(n>=0?'+':'−')+hhmm(Math.abs(n))
+  const canonical = zone=>new Intl.DateTimeFormat('en',{timeZone:zone}).resolvedOptions().timeZone
+  const query = new URLSearchParams(location.search)
+  const locale = query.get('lang') || navigator.language
+  const presets = ['UTC','America/New_York','Europe/London','Asia/Shanghai','Asia/Tokyo',
+    'America/Los_Angeles','Australia/Sydney','Asia/Singapore','Asia/Kolkata','Europe/Paris',
+    'Asia/Kathmandu','Australia/Lord_Howe','Pacific/Kiritimati','Pacific/Honolulu']
+  const known = Array.from(new Set(presets.map(canonical).concat(Intl.supportedValuesOf('timeZone'))))
+  const params = ['date','time','weeks','duration','fold','open','close']
+  let lang = /^zh\b/i.test(locale)?'zh':'en'
+  let words, zones, rows, details = false, bad = false, editing = -1, toastId
+  const cityKey = z=>z.split('/').at(-1)
+  const city = z=>(lang==='zh' && DriftCities[cityKey(z)]) || cityKey(z).replaceAll('_',' ')
+  const indicator = (target,msg)=>{
+    $(target).textContent = msg
+    $(target).hidden = !msg
+  }
+  const flash = msg=>{
+    clearTimeout(toastId)
+    indicator('snack',msg)
+    toastId = setTimeout(()=>indicator('snack',''),3000)
+  }
+  function config() {
+    return {date:$('date').value,time:$('time').value,weeks:$('weeks').valueAsNumber,
+      duration:$('duration').valueAsNumber,fold:$('fold').value,zones:zones.slice(),
+      open:Number($('open').value),close:Number($('close').value)}
+  }
+  function translate() {
+    words = DriftText[lang]
+    document.documentElement.lang = lang==='zh'?'zh-CN':'en'
+    document.title = words.page
+    $('lang').textContent = lang==='zh'?'English':'中文'
+    $('lang').lang = lang==='zh'?'en':'zh'
+    for (const node of document.querySelectorAll('[data-t]')) node.textContent = words[node.dataset.t]
+    $('title').placeholder = lang==='zh'?'每周例会':'Weekly meeting'
+    $('share').title = words.share
+    $('share').setAttribute('aria-label',words.share)
+    indicator('badLink',bad?words.bad:'')
+  }
+  function action(label,title,cls,handler) {
+    const button = el('button',cls,label)
+    button.title = title
+    button.setAttribute('aria-label',title)
+    button.onclick = handler
+    return button
+  }
+  function exchange(index) {
+    const previous = zones[0]
+    zones[0] = zones[index]
+    zones[index] = previous
+    editZones()
+    $('host').focus()
+  }
+  function drawZones() {
+    const all = Array.from(new Set([...zones,...known]))
+    $('host').replaceChildren(...all.map(z=>new Option((lang==='zh'?city(z)+' · ':'')+z,z)))
+    $('host').value = zones[0]
+    $('zoneCount').textContent = zones.length+' / 8'
+    $('guests').replaceChildren()
+    zones.forEach((zone,index)=>{
+      if (!index) return
+      const li = el('li')
+      const label = action(city(zone),words.change+' · '+zone,'cityName',()=>pick(index))
+      label.append(el('small','',zone))
+      li.append(label,action('↑',words.promote+' · '+city(zone),'swap',()=>exchange(index)),
+        action('×',words.remove+' · '+city(zone),'remove',()=>{
+          zones.splice(index,1)
+          editZones()
+          const remaining = document.querySelectorAll('.remove')
+          const next = remaining[index-1] || remaining[index-2] || $('add')
+          next.focus()
+        }))
+      $('guests').append(li)
+    })
+    $('add').disabled = $('mine').disabled = zones.length>=8
+    indicator('zoneNote','')
+  }
+  function editZones() {
+    drawZones()
+    $('plan').parentElement.scrollLeft = 0
+    edited()
+  }
+  function showChoices() {
+    const list = $('choices')
+    const norm = s=>s.toLowerCase().replace(/[\s_/-]+/g,'')
+    const search = norm($('search').value)
+    const buttons = []
+    const used = zones.map(canonical)
+    for (const z of known) {
+      const key = cityKey(z)
+      const terms = [z,DriftCities[key],DriftAliases[key]].filter(Boolean)
+      if (search && !terms.some(s=>norm(s).includes(search))) continue
+      const option = action(city(z),city(z)+' · '+z,'',()=>{
+        if (editing<0) zones.push(z)
+        else zones[editing] = z
+        $('picker').close()
+        editZones()
+        if (editing>=0) document.querySelectorAll('.cityName')[editing-1]?.focus()
+        else if ($('add').disabled) document.querySelectorAll('.cityName')[zones.length-2]?.focus()
+      })
+      option.append(el('small','',z))
+      option.disabled = used.includes(z)
+      buttons.push(option)
+    }
+    list.replaceChildren(...(buttons.length?buttons:[el('p','',words.noCity)]))
+    list.scrollTop = 0
+  }
+  function pick(index) {
+    editing = index
+    $('pickerTitle').textContent = index<0?words.picker:words.edit
+    $('search').value = ''
+    showChoices()
+    $('picker').showModal()
+    $('search').focus()
+  }
+  $('search').oninput = showChoices
+  $('search').onkeydown = event=>{
+    if (event.key==='Enter' && !event.isComposing) {
+      event.preventDefault()
+      $('choices').querySelector('button:enabled')?.click()
+    }
+  }
+  $('cancel').onclick = ()=>$('picker').close()
+  $('done').onclick = ()=>$('manual').close()
+  $('add').onclick = ()=>pick(-1)
+  $('host').onchange = ()=>{
+    const zone = $('host').value
+    const existing = zones.map(canonical).indexOf(canonical(zone))
+    if (existing>=0) return exchange(existing)
+    zones[0] = zone
+    editZones()
+  }
+  $('mine').onclick = ()=>{
+    try {
+      const zone = new Intl.DateTimeFormat().resolvedOptions().timeZone
+      DriftEngine.local(Date.now(),zone)
+      if (zones.map(canonical).includes(canonical(zone))) return indicator('zoneNote',words.present)
+      zones.push(zone)
+      editZones()
+    } catch {
+      indicator('zoneNote',words.unknown)
+    }
+  }
+  function dial(time) {
+    const svg = (tag,props)=>{
+      const n = document.createElementNS('http://www.w3.org/2000/svg',tag)
+      for (const [k,v] of Object.entries(props)) n.setAttribute(k,v)
+      return n
+    }
+    const [h,m] = time.split(':').map(Number)
+    const face = svg('svg',{class:'clock',viewBox:'0 0 40 40','aria-hidden':'true',stroke:'currentColor','stroke-width':2})
+    face.append(svg('circle',{cx:20,cy:20,r:18,fill:'#fffefa'}))
+    for (const [angle,end] of [[h*30+m/2,11],[m*6,6]]) {
+      face.append(svg('path',{d:'M20 20V'+end,transform:'rotate('+angle+' 20 20)','stroke-linecap':'round','stroke-width':2.8}))
+    }
+    face.append(svg('circle',{cx:20,cy:20,r:3.2,fill:'#fc693d','stroke-width':1.3}))
+    return face
+  }
+  function dayTag(date,host) {
+    const n = DriftState.delta(date,host)
+    if (!n) return ''
+    return (n>0?'+':'−')+Math.abs(n)+(lang==='zh'?'天':'d')
+  }
+  function dates(date) {
+    const stamp = Date.parse(date+'T12:00Z')
+    const fmt = options=>new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-US',{timeZone:'UTC',...options}).format(stamp)
+    return [fmt({month:'short',day:'numeric'}),fmt({weekday:'short'})]
+  }
+  function displayCell(local,index,host,change) {
+    const td = el('td',[index===0?'host':'',change?'change':''].join(' ').trim())
+    const strong = el('strong','',local.time)
+    const day = dayTag(local.date,host)
+    if (day) strong.append(el('sup','',day))
+    td.append(strong)
+    if (change) {
+      const shift = (change<0?'−':'+')+Math.abs(change)+(lang==='zh'?' 分':'m')
+      td.append(el('span','step',shift))
+    }
+    const end = el('small','','→ '+local.endTime)
+    const until = dayTag(local.endDate,host)
+    if (until) end.append(' '+until)
+    td.append(end)
+    const crosses = local.offset!==local.endOffset
+    if (details || crosses) {
+      td.append(el('span','offset',utc(local.offset)))
+      if (crosses) td.append(el('span','offset','→ '+utc(local.endOffset)))
+    }
+    td.title = local.zone+' · '+local.date+' '+local.time+' '+utc(local.offset)+
+      ' → '+local.endDate+' '+local.endTime+' '+utc(local.endOffset)
+    return td
+  }
+  function displayTable(cfg) {
+    const zh = lang==='zh'
+    const first = rows.find(x=>x.locals.length)
+    const changes = DriftState.changes(rows)
+    const [,weekday] = dates(cfg.date)
+    const head = el('thead')
+    const labels = el('tr')
+    const year = cfg.date.slice(0,4)
+    $('resultTitle').textContent = city(zones[0])+' · '+weekday+' '+cfg.time+' · '+cfg.duration+(zh?' 分钟':' min')
+    const corner = el('th','',words.label)
+    corner.scope = 'col'
+    corner.append(el('small','',year))
+    labels.append(corner)
+    zones.forEach((z,i)=>{
+      const th = el('th',i===0?'host':'')
+      th.scope = 'col'
+      th.title = z
+      const box = el('div','city')
+      if (first) box.append(dial(first.locals[i].time))
+      box.append(el('span','',city(z)))
+      th.append(box)
+      labels.append(th)
+    })
+    head.append(labels)
+    const body = el('tbody')
+    rows.forEach((row,i)=>{
+      const tr = el('tr',row.kind)
+      const [label,weekday] = dates(row.date)
+      const th = el('th','',label)
+      th.scope = 'row'
+      th.title = row.date
+      const caption = row.kind==='fold'?(cfg.fold==='earlier'?words.earlier:words.later):weekday
+      th.append(el('small','',(row.date.slice(0,4)!==year?row.date.slice(0,4)+' · ':'')+caption))
+      tr.append(th)
+      if (row.kind==='gap') {
+        const td = el('td','miss',words.gap)
+        td.colSpan = zones.length
+        tr.append(td)
+      } else row.locals.forEach((local,j)=>tr.append(displayCell(local,j,row.date,changes[i][j])))
+      body.append(tr)
+    })
+    $('plan').setAttribute('aria-label',$('resultTitle').textContent)
+    $('plan').replaceChildren(head,body)
+    const changed = changes.flatMap((diff,i)=>diff.some(Boolean)?[dates(rows[i].date)[0]]:[])
+    const count = rows.filter(row=>row.kind!=='gap').length
+    let recap = zh?'共 '+count+' 场':'Meetings scheduled · '+count
+    if (changed.length) recap += (zh?'。当地开始时间变化于 ':' · Local start changes on ')+changed.join(zh?'、':', ')
+    else if (count>1) recap += zh?'，各地开始时间与首周一致。':' · Local starts stay the same each week.'
+    $('recap').textContent = recap
+    const missing = rows.filter(row=>row.kind==='gap').map(r=>r.date)
+    const doubles = rows.filter(row=>row.kind==='fold').map(r=>r.date)
+    const inside = rows.some(r=>r.locals.some(s=>s.offset!==s.endOffset))
+    $('foldField').hidden = !doubles.length
+    $('ics').disabled = Boolean(missing.length)
+    const warnings = []
+    if (missing.length) warnings.push(words.gapFix+' '+missing.join(', ')+(zh?'。':'.'))
+    if (doubles.length) warnings.push(words.folded+' '+doubles.join(', ')+' · '+
+      (cfg.fold==='earlier'?words.earlier:words.later)+(zh?'。':'.'))
+    if (inside) warnings.push(words.inside)
+    indicator('alert',warnings.join(' '))
+  }
+  function draw() {
+    $('matches').hidden = true
+    $('detail').setAttribute('aria-pressed',String(details))
+    $('detail').textContent = details?words.hide:words.detail
+    const cfg = config()
+    const hoursOK = cfg.open<cfg.close
+    try { rows = DriftEngine.plan(cfg) } catch { rows = null }
+    for (const id of ['detail','ics','copy','csv','png','share','find']) $(id).disabled = !rows
+    if (!rows) {
+      $('resultTitle').textContent = words.settings
+      $('plan').replaceChildren()
+      $('recap').textContent = ''
+      $('foldField').hidden = true
+      indicator('alert',words.invalid)
+      return
+    }
+    displayTable(cfg)
+    $('share').disabled = !hoursOK
+    if (!hoursOK) {
+      $('matches').hidden = false
+      $('verdict').textContent = words.invalidHours
+      $('slots').replaceChildren()
+      $('basis').hidden = true
+      $('find').disabled = true
+    }
+  }
+  function edited() {
+    bad = false
+    indicator('badLink','')
+    $('demo').value = 'custom'
+    draw()
+  }
+  function apply(cfg,name) {
+    zones = cfg.zones.slice()
+    for (const k of params) $(k).value = cfg[k]
+    $('demo').value = name
+    $('title').value = ''
+    indicator('badLink',bad?words.bad:'')
+    drawZones()
+    draw()
+    $('plan').parentElement.scrollLeft = 0
+  }
+  function restore() {
+    let cfg
+    bad = false
+    try { cfg = DriftState.parse(location.hash) } catch {
+      bad = true
+      cfg = DriftState.example('spring')
+    }
+    apply(cfg,bad || !location.hash?'spring':'custom')
+  }
+  function compare() {
+    const cfg = config()
+    const candidates = DriftFinder.find(cfg)
+    const count = candidates.filter(n=>n.matches).length
+    const zh = lang==='zh'
+    const host = city(zones[0])
+    $('matches').hidden = false
+    $('basis').hidden = false
+    const main = zh
+      ? '按'+host+'时间，有 '+count+' 个开始时间符合所有要求。'
+      : (count===1?'One start fits':'Starts that fit · '+count)+' ('+host+').'
+    $('verdict').textContent = candidates.length?main+(count?'':' '+words.suggest):words.noSlots
+    const picks = count?candidates.slice(0,Math.min(3,count)):candidates.slice(0,3)
+    $('slots').replaceChildren(...picks.map(p=>{
+      const button = el('button')
+      const note = p.matches?words.allFit:zh
+        ? '单次最多超出 '+p.worst+' 分钟，累计 '+p.total+' 分钟'
+        : 'Up to '+p.worst+' min outside the window · '+p.total+' min total'
+      const same = cfg.time===p.time
+      button.append(el('strong','',p.time+' · '+(same?words.selected:words.set)),el('span','',note))
+      button.disabled = same
+      button.onclick = ()=>{
+        $('time').value = p.time
+        edited()
+        $('plan').parentElement.focus()
+        $('resultTitle').scrollIntoView({block:'center'})
+      }
+      return button
+    }))
+  }
+  async function copy(value,message) {
+    try {
+      await navigator.clipboard.writeText(value)
+      flash(message)
+    } catch {
+      $('selection').value = value
+      $('manual').showModal()
+      $('selection').focus()
+      $('selection').select()
+    }
+  }
+  function save(blob,ext) {
+    const a = el('a')
+    a.download = 'meeting-drift.'+ext
+    a.href = URL.createObjectURL(blob)
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+  }
+  $('png').onclick = ()=>{
+    try {
+      DriftPoster.draw(rows,zones,lang).toBlob(blob=>{
+        if (blob) save(blob,'png')
+        else flash(words.pngError)
+      },'image/png')
+    } catch { flash(words.pngError) }
+  }
+  $('csv').onclick = ()=>save(new Blob([DriftExport.csv(rows,zones)],{type:'text/csv;charset=utf-8'}),'csv')
+  $('ics').onclick = ()=>{
+    const title = $('title').value.trim() || $('title').placeholder
+    try {
+      save(new Blob([DriftExport.ics(rows,{title})],{type:'text/calendar;charset=utf-8'}),'ics')
+    } catch { flash(words.calendarError) }
+  }
+  $('copy').onclick = ()=>copy(DriftExport.text(rows,zones,lang),words.textOK)
+  $('share').onclick = ()=>copy(DriftState.link(config(),lang),words.linkOK)
+  $('detail').onclick = ()=>{
+    details = !details
+    $('detail').setAttribute('aria-pressed',String(details))
+    $('detail').textContent = details?words.hide:words.detail
+    displayTable(config())
+  }
+  $('find').onclick = compare
+  $('jump').onclick = ()=>{
+    $('host').focus()
+    $('settingsTitle').scrollIntoView({block:'start'})
+  }
+  $('back').onclick = ()=>{
+    $('plan').parentElement.focus()
+    $('resultTitle').scrollIntoView({block:'start'})
+  }
+  $('demo').onchange = ()=>{
+    bad = false
+    apply(DriftState.example($('demo').value),$('demo').value)
+  }
+  $('reset').onclick = ()=>{
+    bad = details = false
+    $('calendarOptions').open = false
+    apply(DriftState.example('spring'),'spring')
+  }
+  $('lang').onclick = ()=>{
+    lang = lang==='en'?'zh':'en'
+    const refresh = !$('matches').hidden && !$('find').disabled
+    translate()
+    drawZones()
+    draw()
+    if (refresh) compare()
+    indicator('snack','')
+  }
+  for (let n=0;n<=1440;n+=30) {
+    if (n<1440) $('open').add(new Option(hhmm(n),n))
+    if (n>0) $('close').add(new Option(hhmm(n),n))
+  }
+  for (const id of params) $(id).oninput = edited
+  window.addEventListener('hashchange',restore)
+  translate()
+  restore()
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "date": "2027-03-08",
+  "time": "09:00",
+  "zones": ["America/New_York", "Europe/London", "Asia/Shanghai"],
+  "weeks": 5,
+  "duration": 45,
+  "fold": "earlier"
+}
